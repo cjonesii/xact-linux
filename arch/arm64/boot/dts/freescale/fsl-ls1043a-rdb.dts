@@ -14,7 +14,7 @@
 #include <dt-bindings/input/input.h>
 
 / {
-	model = "XACT1 Board ver Rev3.1";
+	model = "XACT1 Board ver Rev4.0";
 
 	aliases {
 		serial0 = &duart0;
@@ -26,7 +26,7 @@
 	chosen {
 		stdout-path = "serial0:115200n8";
 	};
-	
+
 	gpio_keys {
 		compatible = "gpio-keys";
 		#address-cells = <1>;
@@ -72,38 +72,6 @@
 		compatible = "nxp,pcf85263";
 		reg = <0x51>;
 	};
-};
-
-&ifc {
-	status = "okay";
-	#address-cells = <2>;
-	#size-cells = <1>;
-	/* NOR, NAND Flashes and FPGA on board */
-	ranges = <0x0 0x0 0x0 0x60000000 0x08000000
-		  0x1 0x0 0x0 0x7e800000 0x00010000
-		  0x2 0x0 0x0 0x7fb00000 0x00000100>;
-
-		/*nor@0,0 {
-			compatible = "cfi-flash";
-			#address-cells = <1>;
-			#size-cells = <1>;
-			reg = <0x0 0x0 0x8000000>;
-			big-endian;
-			bank-width = <2>;
-			device-width = <1>;
-		};*/
-
-		/*nand@1,0 {
-			compatible = "fsl,ifc-nand";
-			#address-cells = <1>;
-			#size-cells = <1>;
-			reg = <0x1 0x0 0x10000>;
-		};*/
-
-		/*cpld: board-control@2,0 {
-			compatible = "fsl,ls1043ardb-cpld";
-			reg = <0x2 0x0 0x0000100>;
-		};*/
 };
 
 &dspi0 {
@@ -162,7 +130,7 @@
 #include "fsl-ls1043-post.dtsi"
 
 &fman0 {
-/*	ethernet@e0000 {
+	ethernet@e0000 {
 		phy-handle = <&qsgmii_phy1>;
 		phy-connection-type = "qsgmii";
 	};
@@ -171,7 +139,7 @@
 		phy-handle = <&qsgmii_phy2>;
 		phy-connection-type = "qsgmii";
 	};
-*/
+
 	ethernet@e4000 {
 		phy-handle = <&rgmii_phy1>;
 		phy-connection-type = "rgmii-id";
@@ -181,7 +149,7 @@
 		phy-handle = <&rgmii_phy2>;
 		phy-connection-type = "rgmii-id";
 	};
-/*
+
 	ethernet@e8000 {
 		phy-handle = <&qsgmii_phy3>;
 		phy-connection-type = "qsgmii";
@@ -192,11 +160,6 @@
 		phy-connection-type = "qsgmii";
 	};
 
-	ethernet@f0000 {
-		phy-handle = <&aqr105_phy>;
-		phy-connection-type = "xgmii";
-	};
-*/
 	mdio@fc000 {
 		rgmii_phy1: ethernet-phy@1 {
 			reg = <0x1>;
@@ -205,7 +168,7 @@
 		rgmii_phy2: ethernet-phy@2 {
 			reg = <0x2>;
 		};
-/*
+
 		qsgmii_phy1: ethernet-phy@4 {
 			reg = <0x4>;
 		};
@@ -221,24 +184,5 @@
 		qsgmii_phy4: ethernet-phy@7 {
 			reg = <0x7>;
 		};
-*/
-	};
-
-	mdio@fd000 {
-		/*
-		aqr105_phy: ethernet-phy@1 {
-			compatible = "ethernet-phy-ieee802.3-c45";
-			interrupts = <0 132 4>;
-			reg = <0x1>;
-		};
-		*/
 	};
 };
-/*
-&usb0 {
-	status = "okay";
-};
-
-&usb1 {
-	status = "okay";
-};*/
