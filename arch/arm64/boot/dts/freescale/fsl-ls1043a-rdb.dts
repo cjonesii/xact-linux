@@ -43,6 +43,12 @@
 	status = "okay";
 	keep-power-in-suspend;
 	sd-uhs-sdr104;
+;
+
+&esdhc {
+	status = "okay";
+	keep-power-in-suspend;
+	sd-uhs-sdr104;
 };
 
 &i2c0 {
